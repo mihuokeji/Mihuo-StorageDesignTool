@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>收纳设计查询工具 · 火析 2026</title>
+<style>
+:root{--pri:#E8672A;--pri-d:#C4521E;--pri-l:#FFF0E8;--sb:#1E2430;--sb-t:#BFC8D6;--bg:#F4F2EF;--card:#fff;--tx:#1E2430;--mu:#6B7280;--bo:#E5E1DB;--ok:#27AE60;--bad:#E74C3C;--warn:#F39C12;--inf:#2980B9;--sw:228px;--hh:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh;font-size:14px}
+#sb{width:var(--sw);min-height:100vh;background:var(--sb);position:fixed;left:0;top:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+#sl{padding:18px 16px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+#sl h1{font-size:16px;color:#fff;font-weight:700}
+#sl p{font-size:11px;color:var(--sb-t);margin-top:3px}
+nav{flex:1;padding:8px 0}
+.nst{font-size:10px;color:rgba(191,200,214,.45);text-transform:uppercase;letter-spacing:1px;padding:12px 16px 4px;font-weight:600}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;color:var(--sb-t);font-size:13px;transition:all .2s;border-left:3px solid transparent;text-decoration:none}
+.ni:hover{background:rgba(255,255,255,.06);color:#fff}
+.ni.active{background:rgba(232,103,42,.15);color:#E8672A;border-left-color:#E8672A;font-weight:600}
+.ic{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+#sf{padding:12px 16px;border-top:1px solid rgba(255,255,255,.07);font-size:10px;color:rgba(191,200,214,.35)}
+#mn{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh}
+#hdr{height:var(--hh);background:#fff;border-bottom:1px solid var(--bo);display:flex;align-items:center;padding:0 20px;gap:14px;position:sticky;top:0;z-index:50}
+#sw2{flex:1;max-width:480px;position:relative}
+#si{width:100%;padding:7px 14px 7px 36px;border:1.5px solid var(--bo);border-radius:8px;font-size:13px;outline:none;background:var(--bg);transition:border-color .2s}
+#si:focus{border-color:var(--pri);background:#fff}
+.sic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:13px;pointer-events:none}
+#sr{position:absolute;top:calc(100% + 5px);left:0;width:100%;background:#fff;border:1px solid var(--bo);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.11);max-height:360px;overflow-y:auto;display:none;z-index:200}
+#sr.show{display:block}
+.sri{padding:9px 13px;cursor:pointer;border-bottom:1px solid var(--bo);transition:background .15s}
+.sri:hover{background:var(--pri-l)}
+.sri:last-child{border-bottom:none}
+.sri .st{font-size:13px;font-weight:600}
+.sri .sc{font-size:11px;color:var(--mu);margin-top:2px}
+.sri .sk{display:inline-block;background:var(--pri-l);color:var(--pri);font-size:10px;padding:1px 6px;border-radius:3px;margin-right:5px}
+.sh{background:#FFE5D0;color:var(--pri-d);border-radius:2px;padding:0 2px}
+#hi{font-size:11px;color:var(--mu);margin-left:auto;white-space:nowrap}
+#ct{padding:22px;flex:1}
+.sec{display:none;animation:fi .2s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border-radius:12px;border:1px solid var(--bo);padding:18px 22px;margin-bottom:16px}
+.ct{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cs{font-size:12.5px;color:var(--mu);margin-bottom:14px;margin-top:-6px;line-height:1.6}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.g2{grid-template-columns:1fr}}
+.shw{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.shi{width:42px;height:42px;background:var(--pri);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;flex-shrink:0}
+.shw h2{font-size:19px;font-weight:700}
+.sdesc{font-size:12.5px;color:var(--mu);margin-top:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:#F8F5F0;padding:8px 11px;text-align:left;font-weight:600;border-bottom:2px solid var(--bo);white-space:nowrap}
+tbody td{padding:7px 11px;border-bottom:1px solid var(--bo);vertical-align:top}
+tbody tr:hover td{background:var(--pri-l)}
+tbody tr:last-child td{border-bottom:none}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.bp{background:var(--pri-l);color:var(--pri)}.bs{background:#E8F8EF;color:var(--ok)}.bd{background:#FDECEA;color:var(--bad)}.bw{background:#FEF3E2;color:var(--warn)}.bi{background:#EAF4FB;color:var(--inf)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:4px}
+@media(max-width:760px){.rg{grid-template-columns:1fr}}
+.rc{background:linear-gradient(135deg,var(--pri-l),#FFF8F4);border:1.5px solid #FFDEC8;border-radius:10px;padding:13px 14px}
+.rn{font-size:22px;font-weight:800;color:var(--pri);opacity:.3;line-height:1}
+.rt{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.rd{font-size:11.5px;color:var(--mu);line-height:1.6}
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--bo)}
+.gbh{padding:7px 12px;font-size:12px;font-weight:700}
+.gbh.bad{background:#FDECEA;color:var(--bad)}.gbh.good{background:#E8F8EF;color:var(--ok)}
+.gbi{display:flex;align-items:flex-start;gap:5px;padding:6px 12px;border-top:1px solid var(--bo);font-size:12px}
+.pt{display:grid;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--bo)}
+.pr{display:grid;grid-template-columns:155px 1fr 1fr}
+.pr .pc{padding:7px 12px;border-bottom:1px solid var(--bo);font-size:12px}
+.pr:nth-child(even) .pc{background:#FAF9F6}
+.pr .pc:first-child{font-weight:600;background:#F8F5F0}
+.pr:last-child .pc{border-bottom:none}
+.ph .pc{background:#F0EDE8!important;font-weight:700;font-size:11.5px;color:var(--mu);border-bottom:2px solid var(--bo)}
+.ec{background:var(--sb);color:#E0E6EF;font-family:'Courier New',monospace;font-size:12px;border-radius:10px;padding:14px;line-height:1.7;overflow-x:auto;white-space:pre;margin-top:12px}
+.tb{display:flex;gap:0;border-bottom:2px solid var(--bo);margin-bottom:16px;overflow-x:auto}
+.tab{padding:8px 16px;font-size:12.5px;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s}
+.tab:hover{color:var(--tx)}
+.tab.active{color:var(--pri);border-bottom-color:var(--pri);font-weight:700}
+.tc{display:none}
+.tc.active{display:block}
+.tip{display:flex;gap:9px;padding:11px 14px;border-radius:8px;margin-bottom:10px;font-size:12.5px;line-height:1.6}
+.tip.info{background:#EAF4FB;border-left:3px solid var(--inf);color:#1A5276}
+.tip.ok{background:#E8F8EF;border-left:3px solid var(--ok);color:#1A5E3A}
+.tip.warn{background:#FEF3E2;border-left:3px solid var(--warn);color:#7D4E0F}
+.tip.pri{background:var(--pri-l);border-left:3px solid var(--pri);color:#7A2A08}
+.ti{flex-shrink:0;font-size:15px;margin-top:1px}
+.hero{background:linear-gradient(135deg,#E8672A,#C4521E,#A03E12);border-radius:13px;padding:26px 30px;color:#fff;margin-bottom:20px;position:relative;overflow:hidden}
+.hero::before{content:'🏠';position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:72px;opacity:.12;pointer-events:none}
+.hero h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.hero p{font-size:13.5px;opacity:.87;line-height:1.7;max-width:560px}
+.htags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.htag{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.33);border-radius:99px;padding:2px 11px;font-size:11.5px;color:#fff}
+.ssg{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:22px}
+@media(max-width:780px){.ssg{grid-template-columns:repeat(2,1fr)}}
+.ssc{background:#fff;border:1px solid var(--bo);border-radius:10px;padding:13px;cursor:pointer;transition:all .2s;text-align:center}
+.ssc:hover{border-color:var(--pri);box-shadow:0 3px 10px rgba(232,103,42,.11);transform:translateY(-2px)}
+.ssc .si{font-size:26px;margin-bottom:5px}
+.ssc .sn{font-size:12.5px;font-weight:700}
+.ssc .sk{font-size:10.5px;color:var(--mu);margin-top:2px}
+.dc4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+@media(max-width:780px){.dc4{grid-template-columns:repeat(2,1fr)}}
+.dim{text-align:center;padding:14px 10px;border-radius:10px;border:2px solid}
+.d1{border-color:#E8672A;background:#FFF5F0}.d2{border-color:#2980B9;background:#EAF4FB}.d3{border-color:#27AE60;background:#E8F8EF}.d4{border-color:#8E44AD;background:#F5EEF8}
+.di{font-size:24px;margin-bottom:5px}
+.dn{font-size:13px;font-weight:700;margin-bottom:4px}
+.dd{font-size:11px;color:var(--mu);line-height:1.5}
+.steps{display:flex;flex-direction:column;gap:11px}
+.si2{display:flex;gap:12px;align-items:flex-start}
+.sn2{width:28px;height:28px;background:var(--pri);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12.5px;flex-shrink:0;margin-top:1px}
+.sb2 .t{font-size:13.5px;font-weight:700;margin-bottom:4px}
+.sb2 .d{font-size:12px;color:var(--mu);line-height:1.65}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+@media(max-width:780px){.six{grid-template-columns:repeat(3,1fr)}}
+.sc6{text-align:center;padding:12px 6px;background:var(--bg);border-radius:8px;border:1.5px solid var(--bd)}
+.sc6{background:var(--bg,#FFF0E8);border-color:var(--bd,#FFDEC8)}
+.s6n{font-size:22px;font-weight:800;color:var(--c,#E8672A)}
+.s6d{font-size:10.5px;color:var(--mu);margin-top:4px;line-height:1.4}
+.tcard{border-radius:10px;padding:14px 16px;border:1px solid var(--bo);background:#fff;margin-bottom:14px}
+.tcard .th{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ti2{font-size:20px}
+.tcard .tb2{font-size:12.5px;color:var(--mu);line-height:1.7}
+.tcard ul{padding-left:15px}
+.tcard li{margin-bottom:3px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.13);border-radius:3px}
+</style>
+</head>
+<body>
+<div id="sb">
+<div id="sl"><h1>🔥 收纳设计工具</h1><p>2026 火析版 · 随查随用</p></div>
+<nav><div class="nst">总览</div><a class="ni active" onclick="go('home')" href="javascript:void(0)"><span class="ic">🏠</span>首页/概览</a><a class="ni" onclick="go('theory')" href="javascript:void(0)"><span class="ic">💡</span>新模式理论</a><a class="ni" onclick="go('steps')" href="javascript:void(0)"><span class="ic">📋</span>五步落地流程</a><div class="nst">七大空间</div><a class="ni" onclick="go('entryway')" href="javascript:void(0)"><span class="ic">🚪</span>玄关</a><a class="ni" onclick="go('living')" href="javascript:void(0)"><span class="ic">🛋️</span>客厅</a><a class="ni" onclick="go('bedroom')" href="javascript:void(0)"><span class="ic">🛏️</span>卧室/衣柜</a><a class="ni" onclick="go('kitchen')" href="javascript:void(0)"><span class="ic">🍳</span>厨房</a><a class="ni" onclick="go('study')" href="javascript:void(0)"><span class="ic">📚</span>书房</a><a class="ni" onclick="go('balcony')" href="javascript:void(0)"><span class="ic">🌿</span>阳台</a><a class="ni" onclick="go('bathroom')" href="javascript:void(0)"><span class="ic">🚿</span>浴室</a><div class="nst">柜内组件</div><a class="ni" onclick="go('shelves')" href="javascript:void(0)"><span class="ic">📐</span>搁板系统</a><a class="ni" onclick="go('drawers')" href="javascript:void(0)"><span class="ic">🗄️</span>抽屉系统</a><a class="ni" onclick="go('hanging')" href="javascript:void(0)"><span class="ic">👔</span>挂衣系统</a><a class="ni" onclick="go('doors')" href="javascript:void(0)"><span class="ic">🚪</span>门板内侧</a><a class="ni" onclick="go('wall')" href="javascript:void(0)"><span class="ic">🔩</span>墙面挂件</a><a class="ni" onclick="go('boxes')" href="javascript:void(0)"><span class="ic">📦</span>收纳盒/篮</a><a class="ni" onclick="go('hardware')" href="javascript:void(0)"><span class="ic">⚙️</span>五金与照明</a><a class="ni" onclick="go('labels')" href="javascript:void(0)"><span class="ic">🏷️</span>标签系统</a><div class="nst">参考手册</div><a class="ni" onclick="go('dimensions')" href="javascript:void(0)"><span class="ic">📏</span>尺寸速查表</a><a class="ni" onclick="go('ergonomics')" href="javascript:void(0)"><span class="ic">🧍</span>人体工学</a><a class="ni" onclick="go('trends')" href="javascript:void(0)"><span class="ic">📈</span>2026趋势洞察</a><a class="ni" onclick="go('light')" href="javascript:void(0)"><span class="ic">🪶</span>轻定制方案</a></nav>
+<div id="sf">© 2026 火助 · 内部资料</div>
+</div>
+<div id="mn">
+<div id="hdr">
+<div id="sw2">
+<span class="sic">🔍</span>
+<input type="text" id="si" placeholder="搜索：尺寸、空间、组件、五金…" oninput="doS(this.value)" onfocus="doS(this.value)"/>
+<div id="sr"></div>
+</div>
+<div id="hi">共 <b>7</b> 大空间 · <b>8</b> 类组件 · <b>180+</b> 关键参数</div>
+</div>
+<div id="ct">
+<div id="sec-home" class="sec  active">
+<div class="hero"><h2>收纳设计 · 全屋查询工具</h2>
+<p>整合三份深度报告：新模式理论 · 七大空间详解 · 柜内组件工程<br>共 <b>7</b> 大空间 · <b>8</b> 类组件 · <b>180+</b> 关键参数，随时查阅，精准设计。</p>
+<div class="htags"><span class="htag">智能高定</span><span class="htag">ENF环保</span><span class="htag">弹性空间</span><span class="htag">场景收纳</span><span class="htag">轻定制</span><span class="htag">情绪美学</span><span class="htag">圆弧造型</span></div></div>
+<div class="tip pri"><span class="ti">✨</span><span><b>核心理念：</b>不是用柜子填满空间，而是用设计规划生活。收纳本质是「找、放、整理、展示」四大需求。</span></div>
+<div class="card"><div class="ct"><span>🗺️</span>快速导航 · 七大空间</div>
+<div class="ssg">
+<div class="ssc" onclick="go('entryway')"><div class="si">🚪</div><div class="sn">玄关</div><div class="sk">柜深35-40cm</div></div>
+<div class="ssc" onclick="go('living')"><div class="si">🛋️</div><div class="sn">客厅</div><div class="sk">藏八露二</div></div>
+<div class="ssc" onclick="go('bedroom')"><div class="si">🛏️</div><div class="sn">卧室/衣柜</div><div class="sk">挂衣≥70%</div></div>
+<div class="ssc" onclick="go('kitchen')"><div class="si">🍳</div><div class="sn">厨房</div><div class="sk">黄金三角≤6m</div></div>
+<div class="ssc" onclick="go('study')"><div class="si">📚</div><div class="sn">书房</div><div class="sk">桌面仅留当前任务</div></div>
+<div class="ssc" onclick="go('balcony')"><div class="si">🌿</div><div class="sn">阳台</div><div class="sk">洗烘嵌入式</div></div>
+<div class="ssc" onclick="go('bathroom')"><div class="si">🚿</div><div class="sn">浴室</div><div class="sk">镜柜是主力</div></div>
+</div></div>
+<div class="g2">
+<div class="card"><div class="ct"><span>⚖️</span>藏八露二 · 黄金法则</div>
+<div style="display:flex;gap:10px;align-items:stretch;margin-bottom:12px">
+<div style="flex:4;background:#2C3E50;border-radius:8px;padding:14px;text-align:center;color:#fff"><div style="font-size:28px;font-weight:800">80%</div><div style="font-size:11px;opacity:.7;margin-top:3px">封闭收纳 · 杂物隐藏</div></div>
+<div style="flex:1;background:#E8672A;border-radius:8px;padding:14px;text-align:center;color:#fff"><div style="font-size:22px;font-weight:800">20%</div><div style="font-size:11px;opacity:.8;margin-top:3px">开放展示</div></div>
+</div>
+<p style="font-size:12.5px;color:#6B7280;line-height:1.7">80%封闭柜门隐藏杂物，20%开放格展示常用品/装饰品。既保证视觉整洁，又确保日常取用便捷。</p></div>
+<div class="card"><div class="ct"><span>⚡</span>黄金取物区（60-190cm）</div>
+<div style="margin-bottom:10px">
+<span class="badge bp">★ 黄金区 60-190cm</span><br><br>
+<span class="badge bs">低频区 190cm+</span><br><br>
+<span class="badge bd">弯腰区 0-60cm</span>
+</div>
+<p style="font-size:12px;color:#6B7280;line-height:1.6">高频物品必须放黄金区（视线平行/手臂自然下垂可触及）。减少动作损耗 = 提升收纳效率。</p></div>
+</div>
+<div class="card"><div class="ct"><span>🎯</span>柜体内部六字诀</div><div class="six">
+<div class="sc6" style="--c:#E8672A;--bg:#FFF0E8;--bd:#FFDEC8"><div class="s6n">分</div><div class="s6d">按类别分隔<br>用分隔盒</div></div>
+<div class="sc6" style="--c:#2980B9;--bg:#EAF4FB;--bd:#AED6F1"><div class="s6n">挂</div><div class="s6d">能挂不叠<br>杆高=身高+20</div></div>
+<div class="sc6" style="--c:#27AE60;--bg:#E8F8EF;--bd:#A9DFBF"><div class="s6n">盒</div><div class="s6d">同类装同盒<br>透明贴标</div></div>
+<div class="sc6" style="--c:#F39C12;--bg:#FEF3E2;--bd:#FAD7A0"><div class="s6n">标</div><div class="s6d">所有格贴标签<br>全家能用</div></div>
+<div class="sc6" style="--c:#8E44AD;--bg:#F5EEF8;--bd:#D7BDE2"><div class="s6n">灯</div><div class="s6d">每60cm一层灯<br>效率+50%</div></div>
+<div class="sc6" style="--c:#E74C3C;--bg:#FDECEA;--bd:#F1948A"><div class="s6n">检</div><div class="s6d">每季检修<br>松动/潮湿</div></div>
+</div></div><div class="tw"><table><thead><tr><th>空间</th><th>第一铁律</th><th>第二铁律</th><th>第三铁律</th><th>核心尺寸</th></tr></thead><tbody><tr><td>🚪 玄关</td><td>底部悬空必做</td><td>中部开放必做</td><td>挂衣区必做</td><td>柜深35-40cm</td></tr><tr><td>🛋️ 客厅</td><td>藏八露二</td><td>柜深≤35cm</td><td>电视中心1.1-1.2m</td><td>柜深30-35cm</td></tr><tr><td>🛏️ 衣柜</td><td>挂衣≥70%</td><td>杆高=身高+20cm</td><td>深55-60cm</td><td>深55-60cm</td></tr><tr><td>🍳 厨房</td><td>黄金三角≤6m</td><td>台面=身高÷2+5cm</td><td>高频物品操作区旁</td><td>地柜55-60cm</td></tr><tr><td>📚 书房</td><td>书架按频率分层</td><td>桌面仅留当前任务</td><td>线缆零可见</td><td>书架深30-35cm</td></tr><tr><td>🌿 阳台</td><td>洗烘嵌入式</td><td>家政柜顶天立地</td><td>扫地机舱位预留</td><td>家政柜深40-50cm</td></tr><tr><td>🚿 浴室</td><td>镜柜是主力</td><td>壁龛>置物架</td><td>防水防潮底线</td><td>镜柜深15-20cm</td></tr></tbody></table></div></div><div id="sec-theory" class="sec"><div class="shw"><div class="shi">💡</div><div><h2>新模式理论体系</h2><p class="sdesc">从"做柜子"到"造生活"的底层逻辑</p></div></div><div class="card"><div class="ct"><span>🔮</span>四维一体收纳体系</div><div class="cs">空间—人—物品—动线 四维统一规划，是新模式的理论基石</div>
+<div class="dc4">
+<div class="dim d1"><div class="di">📐</div><div class="dn" style="color:#C4521E">空间维度</div><div class="dd">垂直·水平·纵深三维开发，不浪费每一寸空间</div></div>
+<div class="dim d2"><div class="di">🧍</div><div class="dn" style="color:#1A6FA8">人因维度</div><div class="dd">人体工学·使用频率·动作损耗最小化</div></div>
+<div class="dim d3"><div class="di">📦</div><div class="dn" style="color:#1D8348">物品维度</div><div class="dd">分类清点·尺寸适配·存取便捷</div></div>
+<div class="dim d4"><div class="di">🔄</div><div class="dn" style="color:#6C3483">动线维度</div><div class="dd">最短路径·流畅闭环·减少折返</div></div>
+</div>
+</div><div class="card"><div class="ct"><span>🆚</span>传统误区 vs 新模式逻辑</div><div class="tw"><table><thead><tr><th>维度</th><th>❌ 传统误区</th><th>✅ 新模式逻辑</th></tr></thead><tbody><tr><td>数量思维</td><td>柜子越多越能装</td><td>先清点物品，按需设计柜体结构</td></tr><tr><td>视觉思维</td><td>全封闭才整洁</td><td>藏八露二，高频物品保持开放可达</td></tr><tr><td>结构思维</td><td>固定层板省事</td><td>活动层板+排孔，弹性适配物品变化</td></tr><tr><td>需求本质</td><td>装得下就够了</td><td>顺手：找、放、整理、展示四大需求</td></tr></tbody></table></div></div><div class="tip pri"><span class="ti">⚡</span><span><b>四条核心逻辑：</b>① 收纳本质是「找放整理展示」；② 高频物品放黄金区60-190cm；③ 空间三维开发；④ 藏八露二法则</span></div></div><div id="sec-steps" class="sec"><div class="shw"><div class="shi">📋</div><div><h2>五步落地流程</h2><p class="sdesc">从0到1完整实施新模式</p></div></div><div class="card"><div class="ct"><span></span></div><div class="steps"><div class="si2"><div class="sn2">1</div><div class="sb2"><div class="t">需求调研 — 先定物，再定柜</div><div class="d">物品清点（高频/中频/低频三类）→ 动线模拟（记录绕路/弯腰位置）→ 视觉基调（2-3个主色统一）</div></div></div><div class="si2"><div class="sn2">2</div><div class="sb2"><div class="t">毫米级测量与水电交底</div><div class="d">激光测距仪测净高/净宽/梁位，误差控制在 <b>±2mm</b>。水电改造前提供《定制柜水电定位图》。</div></div></div><div class="si2"><div class="sn2">3</div><div class="sb2"><div class="t">分区布局 — 按空间定策略</div><div class="d"><div class="tw"><table><thead><tr><th>空间</th><th>推荐配置</th><th>关键尺寸</th></tr></thead><tbody><tr><td>🚪 玄关</td><td>顶天立地+底部悬空15-20cm+中部留空35cm</td><td>柜深35/40cm</td></tr><tr><td>🛋️ 客厅</td><td>满墙电视柜（80%封闭+20%开放）</td><td>柜深≤35cm</td></tr><tr><td>🛏️ 衣柜</td><td>挂衣区为主（≥70%）</td><td>深55-60cm</td></tr><tr><td>🍳 厨房</td><td>地柜拉篮+吊柜+转角旋转篮</td><td>遵循黄金操作三角</td></tr></tbody></table></div></div></div></div><div class="si2"><div class="sn2">4</div><div class="sb2"><div class="t">精准选材与工艺确认</div><div class="d">板材：<b>ENF级</b>（甲醛≤0.025mg/m³）；五金：<b>百隆/海蒂诗</b>；工艺：激光封边/层板内缩5cm；智能：预留感应灯/电动升降接口</div></div></div><div class="si2"><div class="sn2">5</div><div class="sb2"><div class="t">安装验收</div><div class="d">✅活动层板可调 ✅抽屉顺畅 ✅柜门缝隙≤2mm ✅感应灯正常 ✅开启方向与动线匹配</div></div></div></div></div></div><div id="sec-entryway" class="sec"><div class="shw"><div class="shi">🚪</div><div><h2>玄关 · 回家仪式系统</h2><p class="sdesc">15秒完成"从外到内"的身份转换</p></div></div><div class="tip pri"><span class="ti">📖</span><span>开门→鞋子滑入底部悬空→包包挂中部开放→外套挂次净衣区→换鞋坐下→钥匙/口罩放抽屉→走入客厅</span></div><div class="tb"><div class="tab  active" onclick="sTab(this)">三条铁律</div><div class="tab" onclick="sTab(this)">分区详解</div><div class="tab" onclick="sTab(this)">进阶手法</div><div class="tab" onclick="sTab(this)">常见失误</div><div class="tab" onclick="sTab(this)">尺寸速查</div></div><div class="tc  active"><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">底部悬空必做</div><div class="rd">15-20cm净高，日常鞋一踢就进，不用弯腰。扫地机预留≥17cm+60cm前方通道</div></div><div class="rc"><div class="rn">02</div><div class="rt">中部开放必做</div><div class="rd">35-40cm留空，包包/钥匙/快递随手放。台面背板贴磁吸板+2个Type-C插座</div></div><div class="rc"><div class="rn">03</div><div class="rt">挂衣区必做</div><div class="rd">次净衣/雨伞/外套，进门即挂不污染客厅。挂衣区深度≥55cm才能挂外套不蹭墙</div></div></div></div><div class="tc"><div class="tw"><table><thead><tr><th>区域</th><th>功能</th><th>关键尺寸</th><th>细节要点</th></tr></thead><tbody><tr><td>A. 底部悬空</td><td>日常鞋+扫地机</td><td>高15-20cm，深35-40cm</td><td>底部3000K感应灯，扫地机≥17cm净高</td></tr><tr><td>B. 中部开放</td><td>包/钥匙/快递/口罩</td><td>高35-40cm，离地90-130cm</td><td>磁吸背板+2个插座</td></tr><tr><td>C. 挂衣区</td><td>次净衣/外套/雨伞/帽子</td><td>挂杆高=身高+20cm(约160-170)</td><td>翻板挂衣杆仅需20cm深</td></tr><tr><td>D. 封闭鞋区</td><td>各类鞋品</td><td>排孔3cm间距，层高可调</td><td>平15/运动20/高跟25/长靴40cm</td></tr><tr><td>E. 换鞋凳</td><td>坐姿换鞋</td><td>高40-45cm，宽≥60cm</td><td>翻板式最省空间</td></tr><tr><td>F. 顶部封闭</td><td>换季鞋/行李</td><td>离地180cm+</td><td>可加电动升降杆</td></tr></tbody></table></div><pre class="ec">┌──────────────────────────────────────┐
+│  低频区（180cm+）  ← 踩凳/电动升降  │ 封闭
+│──────────────────────────────────────│
+│  挂衣区（130-170cm）← 站立挂衣      │ 半开放
+│──────────────────────────────────────│
+│  中部开放（90-130cm）← 视线平行 ✅  │ 开放
+│──────────────────────────────────────│
+│  封闭鞋区（45-90cm） ← 弯腰取鞋     │ 封闭
+│──────────────────────────────────────│
+│  换鞋凳（40-45cm）  ← 坐姿换鞋      │ 开放
+│──────────────────────────────────────│
+│  底部悬空（0-20cm） ← 踢入式 ✅     │ 开放
+└──────────────────────────────────────┘
+  ★ 黄金区（60-190cm）占柜体面积≥60%</pre></div><div class="tc"><div class="tw"><table><thead><tr><th>手法</th><th>说明</th></tr></thead><tbody><tr><td>智能感应灯</td><td>底部+中部感应灯带，回家即亮，色温3000K</td></tr><tr><td>翻板挂衣杆</td><td>20cm深即可挂衣，适合窄玄关</td></tr><tr><td>旋转鞋架</td><td>360°旋转，深处鞋子轻松转出</td></tr><tr><td>扫地机舱位</td><td>≥17cm净高+60cm前方通道+电源接口</td></tr><tr><td>磁吸背板</td><td>中部开放区贴磁吸板，钥匙/口罩磁吸收纳</td></tr><tr><td>充电插座</td><td>台面留2个Type-C插座</td></tr><tr><td>指纹锁面板</td><td>柜体侧板嵌入智能门锁面板（提前预留）</td></tr></tbody></table></div></div><div class="tc"><div class="gbg"><div><div class="gbh bad">❌ 常见失误</div><div class="gbi"><span style="color:#E74C3C">✗</span>层板固定不可调</div><div class="gbi"><span style="color:#E74C3C">✗</span>没有换鞋凳</div><div class="gbi"><span style="color:#E74C3C">✗</span>底部不做悬空</div><div class="gbi"><span style="color:#E74C3C">✗</span>深度只做30cm</div><div class="gbi"><span style="color:#E74C3C">✗</span>挂衣鞋区混排</div><div class="gbi"><span style="color:#E74C3C">✗</span>没有插座</div></div><div><div class="gbh good">✅ 正确做法</div><div class="gbi"><span style="color:#27AE60">✓</span>排孔3cm间距，活动层板</div><div class="gbi"><span style="color:#27AE60">✓</span>翻板式/嵌入式换鞋凳</div><div class="gbi"><span style="color:#27AE60">✓</span>15-20cm悬空+感应灯</div><div class="gbi"><span style="color:#27AE60">✓</span>至少35cm，标准40cm</div><div class="gbi"><span style="color:#27AE60">✓</span>分区明确挂衣≥55cm深</div><div class="gbi"><span style="color:#27AE60">✓</span>中部开放区必留2个插座</div></div></div></div><div class="tc"><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">柜深</div><div class="pc">35-40cm</div><div class="pc">窄户型35cm，标准40cm</div></div><div class="pr"><div class="pc">底部悬空</div><div class="pc">15-20cm</div><div class="pc">扫地机预留≥17cm</div></div><div class="pr"><div class="pc">中部开放高度</div><div class="pc">35-40cm</div><div class="pc">含台面+插座</div></div><div class="pr"><div class="pc">挂衣杆高</div><div class="pc">身高+20cm</div><div class="pc">翻板杆可</div></div><div class="pr"><div class="pc">换鞋凳高</div><div class="pc">40-45cm</div><div class="pc">翻板式最省</div></div><div class="pr"><div class="pc">层板排孔</div><div class="pc">3cm间距</div><div class="pc">活动层板</div></div><div class="pr"><div class="pc">鞋层高度</div><div class="pc">15/20/25/40cm</div><div class="pc">平底/运动/高跟/长靴</div></div></div></div></div><div id="sec-living" class="sec"><div class="shw"><div class="shi">🛋️</div><div><h2>客厅 · 家庭剧场收纳系统</h2><p class="sdesc">核心矛盾：看起来干净 + 随手能拿到</p></div></div><div class="tip pri"><span class="ti">📖</span><span>满墙电视柜（80%封闭+20%开放）——客厅收纳的主力战场</span></div><div class="tb"><div class="tab  active" onclick="sTab(this)">三条铁律</div><div class="tab" onclick="sTab(this)">分区详解</div><div class="tab" onclick="sTab(this)">进阶手法</div><div class="tab" onclick="sTab(this)">常见失误</div><div class="tab" onclick="sTab(this)">尺寸速查</div></div><div class="tc  active"><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">藏八露二</div><div class="rd">80%封闭隐藏杂物，20%开放展示书籍/装饰，两者缺一不可</div></div><div class="rc"><div class="rn">02</div><div class="rt">柜深≤35cm</div><div class="rd">过道需≥80cm，超深柜=空间压迫。浅柜30cm，标准35cm</div></div><div class="rc"><div class="rn">03</div><div class="rt">电视中心1.1-1.2m</div><div class="rd">坐姿视线水平，背后走线槽管理，零线缆外露</div></div></div></div><div class="tc"><div class="tw"><table><thead><tr><th>区域</th><th>功能</th><th>关键尺寸</th><th>细节要点</th></tr></thead><tbody><tr><td>A. 电视嵌入区</td><td>65-85寸电视</td><td>中心离地1.1-1.2m</td><td>背后4插座+2网口+HDMI管</td></tr><tr><td>B. 封闭区</td><td>80%面积封闭</td><td>深30-35cm，层板30-35cm</td><td>2-3个大抽屉（遥控器/玩具/零食）</td></tr><tr><td>C. 开放展示区</td><td>20%面积展示</td><td>开放格宽30-40cm</td><td>顶部4000K灯带展示效果翻倍</td></tr><tr><td>D. 底部悬空</td><td>扫地机+氛围灯</td><td>高20-30cm</td><td>底部3000K氛围灯带</td></tr><tr><td>E. 转角延伸</td><td>L型收纳墙</td><td>165°铰链或旋转架</td><td>转角开放格延伸</td></tr></tbody></table></div><pre class="ec">┌──────────────────────────────────────┐
+│  顶部封闭（180cm+）  ← 低频区        │ 封闭80%
+│──────────────────────────────────────│
+│  上方开放（150-180cm）← 展示区        │ 开放20%
+│──────────────────────────────────────│
+│  ★电视区（90-150cm） ← 视线核心      │ 嵌入
+│──────────────────────────────────────│
+│  中下开放/抽屉（60-90cm）← 高频区    │ 开放+抽屉
+│──────────────────────────────────────│
+│  底部悬空（0-30cm）   ← 扫地机/氛围  │ 开放
+└──────────────────────────────────────┘</pre></div><div class="tc"><div class="tw"><table><thead><tr><th>手法</th><th>说明</th></tr></thead><tbody><tr><td>LDK+X一体化</td><td>客厅柜体与餐边柜/书柜一体化</td></tr><tr><td>拼色定制柜</td><td>外框米灰/燕麦，开放格内木纹</td></tr><tr><td>弧形包边</td><td>柜体端头圆弧收边，柔化空间线条</td></tr><tr><td>投影幕布槽</td><td>顶部预留电动投影幕布收纳槽</td></tr><tr><td>儿童模块</td><td>中下部"玩具抽屉+绘本格"，独立标签</td></tr></tbody></table></div></div><div class="tc"><div class="gbg"><div><div class="gbh bad">❌ 常见失误</div><div class="gbi"><span style="color:#E74C3C">✗</span>全开放格（杂乱暴露）</div><div class="gbi"><span style="color:#E74C3C">✗</span>柜体不做满墙</div><div class="gbi"><span style="color:#E74C3C">✗</span>线缆外露</div><div class="gbi"><span style="color:#E74C3C">✗</span>没有抽屉</div><div class="gbi"><span style="color:#E74C3C">✗</span>深度做60cm</div><div class="gbi"><span style="color:#E74C3C">✗</span>层板固定</div></div><div><div class="gbh good">✅ 正确做法</div><div class="gbi"><span style="color:#27AE60">✓</span>藏八露二，80%封闭</div><div class="gbi"><span style="color:#27AE60">✓</span>尽量满墙，收纳量翻3倍</div><div class="gbi"><span style="color:#27AE60">✓</span>背后走线槽+管理盒</div><div class="gbi"><span style="color:#27AE60">✓</span>抽屉是高频神器</div><div class="gbi"><span style="color:#27AE60">✓</span>≤35cm，保证过道≥80cm</div><div class="gbi"><span style="color:#27AE60">✓</span>活动层板+排孔</div></div></div></div><div class="tc"><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">柜深</div><div class="pc">30-35cm</div><div class="pc">过道需≥80cm</div></div><div class="pr"><div class="pc">电视中心离地</div><div class="pc">1.1-1.2m</div><div class="pc">坐姿视线平行</div></div><div class="pr"><div class="pc">封闭/开放比</div><div class="pc">80%/20%</div><div class="pc">藏八露二</div></div><div class="pr"><div class="pc">层板高度</div><div class="pc">30-35cm</div><div class="pc">书籍+收纳盒</div></div><div class="pr"><div class="pc">抽屉高度</div><div class="pc">15-25cm</div><div class="pc">遥控器/玩具/零食</div></div><div class="pr"><div class="pc">底部悬空</div><div class="pc">20-30cm</div><div class="pc">扫地机+氛围灯</div></div><div class="pr"><div class="pc">插座预留</div><div class="pc">4个+2网口+HDMI管</div><div class="pc">电视背后</div></div></div></div></div><div id="sec-bedroom" class="sec"><div class="shw"><div class="shi">🛏️</div><div><h2>卧室/衣柜 · 个人秩序系统</h2><p class="sdesc">早上3秒找到要穿的衣服</p></div></div><div class="tip pri"><span class="ti">📖</span><span>每件衣服都有固定位置→拿取不弯腰不踩凳→换季调整10分钟搞定</span></div><div class="tb"><div class="tab  active" onclick="sTab(this)">三条铁律</div><div class="tab" onclick="sTab(this)">分区详解</div><div class="tab" onclick="sTab(this)">进阶手法</div><div class="tab" onclick="sTab(this)">常见失误</div><div class="tab" onclick="sTab(this)">尺寸速查</div></div><div class="tc  active"><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">挂衣区≥70%</div><div class="rd">挂衣是最高效的收纳方式，折叠=皱+难找。挂衣占比至少70%</div></div><div class="rc"><div class="rn">02</div><div class="rt">杆高=身高+20cm</div><div class="rd">手臂自然下垂即挂，女性约180cm，男性约195cm</div></div><div class="rc"><div class="rn">03</div><div class="rt">深55-60cm</div><div class="rd">衣服肩宽52cm，挂衣不蹭墙，最低不低于55cm</div></div></div></div><div class="tc"><div class="tw"><table><thead><tr><th>区域</th><th>功能</th><th>关键尺寸</th><th>细节要点</th></tr></thead><tbody><tr><td>A. 短衣挂衣区</td><td>衬衫/T恤/短外套</td><td>高100-120cm，每件5cm宽</td><td>挂杆下留5cm，衣服不蹭层板</td></tr><tr><td>B. 长衣挂衣区</td><td>连衣裙/长外套/风衣</td><td>高140-160cm，每件7cm宽</td><td>底部40-60cm空隙做抽屉</td></tr><tr><td>C. 抽屉区</td><td>内衣/袜子/配件</td><td>深40-45cm，高15/20/25cm</td><td>位置：黄金区60-130cm，3-5个</td></tr><tr><td>D. 裤架区</td><td>裤子专用</td><td>高80-90cm（含裤架）</td><td>横挂每层5cm/条，竖挂每条10cm</td></tr><tr><td>E. 次净衣区</td><td>隔夜衣/睡衣/家居服</td><td>开放挂架3-5个挂钩</td><td>与干净衣物区物理隔离</td></tr><tr><td>F. 顶部低频</td><td>被褥/行李箱/帽子</td><td>180cm+</td><td>可加电动升降挂衣杆</td></tr><tr><td>G. 侧面利用</td><td>围巾/皮带/首饰</td><td>薄柜深10-15cm</td><td>柜门内侧装挂钩/镜子/首饰格</td></tr></tbody></table></div><pre class="ec">┌──────────────────────────────────────┐
+│  低频区（180cm+）   ← 被褥/行李箱    │ 封闭
+│──────────────────────────────────────│
+│  长衣区（140-160cm）← 长裙/风衣      │ 挂衣
+│──────────────────────────────────────│
+│  ★短衣区（100-120cm）← 衬衫/T恤     │ ★挂衣主力
+│──────────────────────────────────────│
+│  抽屉区（60-90cm）  ← 内衣/袜子      │ 抽屉
+│──────────────────────────────────────│
+│  裤架区（80-90cm）  ← 裤子           │ 挂裤
+│──────────────────────────────────────│
+│  底部（0-60cm）      ← 鞋/收纳篮     │ 封闭/抽屉
+└──────────────────────────────────────┘</pre></div><div class="tc"><div class="tw"><table><thead><tr><th>手法</th><th>说明</th></tr></thead><tbody><tr><td>电动升降挂衣杆</td><td>高柜上方挂衣杆电动升降，免踩凳（¥800-3000/套）</td></tr><tr><td>智能感应灯</td><td>开柜即亮，效率+50%</td></tr><tr><td>衣帽间穿搭系统</td><td>独立衣帽间+全身镜+穿搭灯</td></tr><tr><td>次净衣独立区</td><td>开放挂架+半透明帘，物理隔离</td></tr><tr><td>柜门内侧利用</td><td>门板挂钩/折叠镜/首饰格/围巾架</td></tr><tr><td>竖放叠衣法</td><td>衣物折叠成1/3竖放（Marie Kondo），一目了然</td></tr></tbody></table></div></div><div class="tc"><div class="gbg"><div><div class="gbh bad">❌ 常见失误</div><div class="gbi"><span style="color:#E74C3C">✗</span>挂衣区<50%</div><div class="gbi"><span style="color:#E74C3C">✗</span>深度<55cm</div><div class="gbi"><span style="color:#E74C3C">✗</span>没有抽屉</div><div class="gbi"><span style="color:#E74C3C">✗</span>没有次净衣区</div><div class="gbi"><span style="color:#E74C3C">✗</span>固定层板太多</div><div class="gbi"><span style="color:#E74C3C">✗</span>挂衣杆高度不对</div></div><div><div class="gbh good">✅ 正确做法</div><div class="gbi"><span style="color:#27AE60">✓</span>挂衣≥70%，折叠尽量少</div><div class="gbi"><span style="color:#27AE60">✓</span>55-60cm，肩宽52cm</div><div class="gbi"><span style="color:#27AE60">✓</span>3-5个抽屉内衣袜子独立</div><div class="gbi"><span style="color:#27AE60">✓</span>开放挂架+帘子物理隔离</div><div class="gbi"><span style="color:#27AE60">✓</span>挂衣为主活动层板辅助</div><div class="gbi"><span style="color:#27AE60">✓</span>身高+20cm（女180/男195）</div></div></div></div><div class="tc"><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">柜深</div><div class="pc">55-60cm</div><div class="pc">挂衣不蹭墙</div></div><div class="pr"><div class="pc">短衣区高</div><div class="pc">100-120cm</div><div class="pc">衬衫/T恤/短外套</div></div><div class="pr"><div class="pc">长衣区高</div><div class="pc">140-160cm</div><div class="pc">长裙/风衣</div></div><div class="pr"><div class="pc">挂衣杆高</div><div class="pc">身高+20cm</div><div class="pc">手臂自然下垂</div></div><div class="pr"><div class="pc">抽屉深</div><div class="pc">40-45cm</div><div class="pc">内部净深</div></div><div class="pr"><div class="pc">抽屉高</div><div class="pc">15/20/25cm</div><div class="pc">内衣/配件/折叠</div></div><div class="pr"><div class="pc">裤架高</div><div class="pc">80-90cm</div><div class="pc">含裤架空间</div></div><div class="pr"><div class="pc">挂衣占比</div><div class="pc">≥70%</div><div class="pc">挂衣>折叠</div></div></div></div></div><div id="sec-kitchen" class="sec"><div class="shw"><div class="shi">🍳</div><div><h2>厨房 · 烹饪动线艺术系统</h2><p class="sdesc">动线零折返：取食材→洗切→烹饪→盛盘→清理→归位</p></div></div><div class="tip pri"><span class="ti">📖</span><span>收纳设计服从动线，每个动作之间距离越短效率越高</span></div><div class="tb"><div class="tab  active" onclick="sTab(this)">三条铁律</div><div class="tab" onclick="sTab(this)">分区详解</div><div class="tab" onclick="sTab(this)">进阶手法</div><div class="tab" onclick="sTab(this)">常见失误</div><div class="tab" onclick="sTab(this)">尺寸速查</div></div><div class="tc  active"><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">黄金三角≤6m</div><div class="rd">冰箱→水槽→灶台三点总长≤6m，超过6m动线折返严重影响效率</div></div><div class="rc"><div class="rn">02</div><div class="rt">台面高=身高÷2+5cm</div><div class="rd">精准计算不弯腰不架肘。水槽区高+灶台区低，8-10cm落差</div></div><div class="rc"><div class="rn">03</div><div class="rt">高频物品在操作区旁</div><div class="rd">油盐酱醋→灶台旁；碗碟→水槽旁</div></div></div></div><div class="tc"><div class="tw"><table><thead><tr><th>区域</th><th>功能</th><th>关键尺寸</th><th>细节要点</th></tr></thead><tbody><tr><td>A. 冰箱区</td><td>取食材（入口）</td><td>旁留台面+地柜</td><td>侧面磁吸调料架，上方吊柜放低频</td></tr><tr><td>B. 水槽区</td><td>洗切（大单槽优先）</td><td>台面高=身高÷2+5cm</td><td>下方净水器；上方吊柜放碗碟</td></tr><tr><td>C. 灶台区</td><td>烹饪</td><td>比水槽低8-10cm</td><td>两侧预留40cm操作空间</td></tr><tr><td>D. 转角区</td><td>深处利用</td><td>旋转/飞碟拉篮</td><td>360°旋转或斜角拉出，利用率翻倍</td></tr><tr><td>E. 吊柜区</td><td>低频/备用</td><td>深30-35cm，离台面55-60cm</td><td>底部高140-150cm不碰头</td></tr><tr><td>F. 薄柜/缝隙</td><td>零碎利用</td><td>深10-20cm</td><td>烟道旁10-15cm做调料薄柜</td></tr><tr><td>G. 墙面挂杆</td><td>锅铲/勺/剪刀</td><td>杆高离台面35-45cm</td><td>磁吸刀架+S钩系统</td></tr></tbody></table></div><pre class="ec">┌──────────────────────────────────────┐
+│  吊柜（140-150cm+） ← 低频/碗碟      │ 封闭
+│──────────────────────────────────────│
+│  ★台面操作区（85-95cm）← 站姿核心    │ ★工作区
+│──────────────────────────────────────│
+│  地柜上部（60-85cm） ← 拉篮/抽屉     │ 拉篮+抽屉
+│──────────────────────────────────────│
+│  地柜下部（0-60cm）  ← 锅具/清洁     │ 拉篮+封闭
+└──────────────────────────────────────┘
+  关键：水槽区台面比灶台区高8-10cm！</pre></div><div class="tc"><div class="tw"><table><thead><tr><th>手法</th><th>说明</th></tr></thead><tbody><tr><td>高差台面</td><td>水槽区高+灶台区低，8-10cm落差</td></tr><tr><td>电动升降吊柜</td><td>高处吊柜电动下降，取物不用踩凳</td></tr><tr><td>转角飞碟拉篮</td><td>360°旋转/斜角拉出，深处锅具轻松取</td></tr><tr><td>感应灯带</td><td>台面下方+吊柜底部感应灯，手扫触发</td></tr><tr><td>嵌入式洗碗机</td><td>水槽旁地柜预留60cm宽洗碗机位</td></tr><tr><td>智能家电预留</td><td>蒸烤箱/微波炉/咖啡机位+插座提前规划</td></tr></tbody></table></div></div><div class="tc"><div class="gbg"><div><div class="gbh bad">❌ 常见失误</div><div class="gbi"><span style="color:#E74C3C">✗</span>台面统一高度</div><div class="gbi"><span style="color:#E74C3C">✗</span>选双槽水槽</div><div class="gbi"><span style="color:#E74C3C">✗</span>吊柜太深40cm</div><div class="gbi"><span style="color:#E74C3C">✗</span>转角不做拉篮</div><div class="gbi"><span style="color:#E74C3C">✗</span>调料放台面</div><div class="gbi"><span style="color:#E74C3C">✗</span>没预留家电位</div></div><div><div class="gbh good">✅ 正确做法</div><div class="gbi"><span style="color:#27AE60">✓</span>水槽高+灶台低高差8-10cm</div><div class="gbi"><span style="color:#27AE60">✓</span>大单槽>双槽</div><div class="gbi"><span style="color:#27AE60">✓</span>30-35cm不碰头</div><div class="gbi"><span style="color:#27AE60">✓</span>旋转/飞碟拉篮利用率翻倍</div><div class="gbi"><span style="color:#27AE60">✓</span>灶台旁吊柜/墙挂架</div><div class="gbi"><span style="color:#27AE60">✓</span>蒸烤箱/洗碗机/净水器提前规划</div></div></div></div><div class="tc"><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">地柜深</div><div class="pc">55-60cm</div><div class="pc">标准</div></div><div class="pr"><div class="pc">吊柜深</div><div class="pc">30-35cm</div><div class="pc">比地柜浅</div></div><div class="pr"><div class="pc">台面高（水槽）</div><div class="pc">身高÷2+5cm</div><div class="pc">约85-92cm</div></div><div class="pr"><div class="pc">灶台区高</div><div class="pc">台面高-8-10cm</div><div class="pc">炒菜不架肘</div></div><div class="pr"><div class="pc">吊柜底部离台面</div><div class="pc">55-60cm</div><div class="pc">不碰头</div></div><div class="pr"><div class="pc">黄金三角总长</div><div class="pc">≤6m</div><div class="pc">冰箱→水槽→灶台</div></div><div class="pr"><div class="pc">抽屉高</div><div class="pc">15/20/30cm</div><div class="pc">调料/餐具/锅具</div></div></div></div></div><div id="sec-study" class="sec"><div class="shw"><div class="shi">📚</div><div><h2>书房 · 思维秩序系统</h2><p class="sdesc">桌面是工作台，不是仓库</p></div></div><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">书架按使用频率分层</div><div class="rd">高频书→桌面旁，低频→高处，按使用频率排，不按颜色</div></div><div class="rc"><div class="rn">02</div><div class="rt">桌面仅留当前任务</div><div class="rd">屏幕+键盘+鼠标+笔+1杯水→其余归柜。桌面乱=思维乱</div></div><div class="rc"><div class="rn">03</div><div class="rt">线缆零可见</div><div class="rd">一根线都不应暴露在桌面。桌背板走线槽+桌下线缆收纳盒</div></div></div><br><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">书架深</div><div class="pc">30-35cm</div><div class="pc">书深25cm+5cm余量</div></div><div class="pr"><div class="pc">层板高度</div><div class="pc">25/30/35cm</div><div class="pc">平装/精装/文件盒</div></div><div class="pr"><div class="pc">桌面宽</div><div class="pc">≥120cm</div><div class="pc">双屏工作区</div></div><div class="pr"><div class="pc">桌面深</div><div class="pc">≥60cm</div><div class="pc">屏幕+键盘区</div></div><div class="pr"><div class="pc">桌面高</div><div class="pc">72-75cm</div><div class="pc">标准办公高度</div></div><div class="pr"><div class="pc">文件抽屉深</div><div class="pc">30cm</div><div class="pc">A4文件竖放</div></div><div class="pr"><div class="pc">藏露比例</div><div class="pc">70%封闭+30%开放</div><div class="pc">杂书隐藏+参考书展示</div></div></div></div><div id="sec-balcony" class="sec"><div class="shw"><div class="shi">🌿</div><div><h2>阳台 · 家政事务系统</h2><p class="sdesc">2026趋势：模块化家务中心</p></div></div><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">洗烘嵌入式整合</div><div class="rd">不占台面，视觉整洁。叠放时台面高90-95cm</div></div><div class="rc"><div class="rn">02</div><div class="rt">家政柜顶天立地</div><div class="rd">清洁工具统一管理，一根拖把不外露。深40-50cm×宽60cm+</div></div><div class="rc"><div class="rn">03</div><div class="rt">扫地机舱位预留</div><div class="rd">柜底≥17cm净高+前方60cm通道+电源接口</div></div></div><br><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">家政柜深</div><div class="pc">40-50cm</div><div class="pc">清洁工具收纳</div></div><div class="pr"><div class="pc">洗烘预留空间</div><div class="pc">60×60cm</div><div class="pc">标准8kg洗烘机</div></div><div class="pr"><div class="pc">扫地机舱位净高</div><div class="pc">≥17cm</div><div class="pc">底部悬空</div></div><div class="pr"><div class="pc">台面高度</div><div class="pc">90-95cm</div><div class="pc">洗烘机叠放上方</div></div><div class="pr"><div class="pc">柜体防水</div><div class="pc">底板防水+离地5cm</div><div class="pc">防潮底线</div></div></div></div><div id="sec-bathroom" class="sec"><div class="shw"><div class="shi">🚿</div><div><h2>浴室 · 防水秩序系统</h2><p class="sdesc">潮湿+高频+极小空间的三重挑战</p></div></div><div class="rg"><div class="rc"><div class="rn">01</div><div class="rt">镜柜是主力</div><div class="rd">镜柜=收纳+镜面双功能，深15-20cm内含日常护肤品</div></div><div class="rc"><div class="rn">02</div><div class="rt">壁龛>置物架</div><div class="rd">利用墙体厚度不占外部空间。底部做2°微斜坡，水自然流出</div></div><div class="rc"><div class="rn">03</div><div class="rt">防水防潮是底线</div><div class="rd">所有柜体底板防水+离地5cm。抽屉底板做2°微倾斜</div></div></div><br><div class="pt"><div class="pr ph"><div class="pc">参数</div><div class="pc">数值</div><div class="pc">备注</div></div><div class="pr"><div class="pc">镜柜深</div><div class="pc">15-20cm</div><div class="pc">护肤品瓶+牙刷</div></div><div class="pr"><div class="pc">镜柜高</div><div class="pc">60-80cm</div><div class="pc">与洗手台同宽</div></div><div class="pr"><div class="pc">壁龛深</div><div class="pc">15-20cm</div><div class="pc">利用墙体厚度</div></div><div class="pr"><div class="pc">壁龛层高</div><div class="pc">25-30cm</div><div class="pc">洗护用品高度</div></div><div class="pr"><div class="pc">浴室柜深</div><div class="pc">40-50cm</div><div class="pc">标准</div></div><div class="pr"><div class="pc">浴室柜高</div><div class="pc">80cm左右</div><div class="pc">台下盆时</div></div><div class="pr"><div class="pc">柜体离地</div><div class="pc">5cm</div><div class="pc">防潮底线</div></div></div></div><div id="sec-shelves" class="sec"><div class="shw"><div class="shi">📐</div><div><h2>搁板系统</h2><p class="sdesc">柜体的骨骼，决定80%的收纳效率</p></div></div><div class="card"><div class="ct"><span>📋</span>搁板类型对比</div><div class="tw"><table><thead><tr><th>类型</th><th>特点</th><th>适用场景</th><th>缺点</th></tr></thead><tbody><tr><td>木质固定搁板</td><td>成本低，稳定</td><td>低频储物区（顶/底部）</td><td>无法调节</td></tr><tr><td>木质活动搁板（排孔）</td><td>可调层高，最灵活</td><td>衣柜/书柜/餐边柜</td><td>需配合排孔</td></tr><tr><td>金属杆+层板</td><td>层高精确</td><td>衣柜短衣区</td><td>仅限挂衣区</td></tr><tr><td>金属网板</td><td>通风透气，不积灰</td><td>厨房调味品层</td><td>不适合粉末/小件</td></tr><tr><td>玻璃层板</td><td>视觉轻盈，精致感</td><td>玻璃柜/酒柜</td><td>承重有限，需钢化</td></tr><tr><td>洞洞板</td><td>灵活组合</td><td>工具柜/书房/厨房</td><td>不适合大面积承重</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>📏</span>标准层高参考（按物品类型）</div><div class="tw"><table><thead><tr><th>物品类型</th><th>推荐层高</th><th>说明</th></tr></thead><tbody><tr><td>袜子/内衣</td><td>12-15cm</td><td>折叠后高度</td></tr><tr><td>T恤（折叠叠放）</td><td>18-22cm</td><td>折叠后高度</td></tr><tr><td>毛巾（卷放）</td><td>20-25cm</td><td>卷起高度</td></tr><tr><td>书籍（平放）</td><td>22-28cm</td><td>书脊高度</td></tr><tr><td>收纳盒（塑料）</td><td>22-30cm</td><td>盒高+取物空间</td></tr><tr><td>鞋子（裸放）</td><td>15-18cm</td><td>低帮运动鞋</td></tr><tr><td>鞋子（鞋盒）</td><td>18-22cm</td><td>标准鞋盒</td></tr><tr><td>长靴（直立）</td><td>40-50cm</td><td>高筒靴</td></tr><tr><td>行李箱（竖放）</td><td>55-65cm</td><td>20寸行李箱</td></tr><tr><td>被褥/换季衣物</td><td>35-45cm</td><td>压缩袋高度</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>💡</span>进阶细节</div><div class="tip info"><span class="ti">💡</span><span><b>搁板下挂金属杆：</b>直径6-8mm，嵌入搁板5mm，防止衣服/书本/酒瓶滑落</span></div><div class="tip warn"><span class="ti">⚠️</span><span><b>搁板承重：</b>跨度>80cm必须加中间支撑。80-100cm加前挡；100-150cm加中间立板；>150cm加三角支撑</span></div><div class="tip pri"><span class="ti">🔧</span><span><b>排孔系统：</b>标准间距3cm，精密2.5cm。活动搁板是核心！</span></div></div></div><div id="sec-drawers" class="sec"><div class="shw"><div class="shi">🗄️</div><div><h2>抽屉系统</h2><p class="sdesc">数量决定体验，深度决定容量，分隔决定效率</p></div></div><div class="g2"><div class="card"><div class="ct"><span>📦</span>抽屉深度</div><div class="tw"><table><thead><tr><th>用途</th><th>推荐深度</th></tr></thead><tbody><tr><td>餐具/调料</td><td>25-30cm（手伸进去够后壁）</td></tr><tr><td>内衣/袜子</td><td>30-35cm（标准）</td></tr><tr><td>衣物折叠</td><td>40-45cm（衣物折叠后宽度）</td></tr><tr><td>文件</td><td>35-40cm（A4竖放）</td></tr><tr><td>厨房锅具</td><td>45-55cm（大抽屉）</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>⚙️</span>滑轨选型</div><div class="tw"><table><thead><tr><th>类型</th><th>承重</th><th>价格</th></tr></thead><tbody><tr><td>普通三节滑轨</td><td>25-30kg</td><td>¥30-50/副</td></tr><tr><td>阻尼缓冲滑轨</td><td>30-45kg</td><td>¥80-150/副</td></tr><tr><td>隐藏阻尼滑轨</td><td>40-50kg</td><td>¥150-300/副</td></tr><tr><td>骑马抽（缓冲）</td><td>50kg+</td><td>¥200-400/副</td></tr><tr><td>电动升降抽屉</td><td>30kg</td><td>¥800-2000/套</td></tr></tbody></table></div><div class="tip info"><span class="ti">💡</span><span>衣柜用阻尼，厨房锅具用骑马抽。品牌：百隆>海蒂诗>DTC>悍高</span></div></div></div><div class="card"><div class="ct"><span>📐</span>内部分隔参考</div><pre class="ec">内衣/袜子分隔布局示例：
+┌─────────────────────────────────────┐
+│  [文胸专区]  │ [内裤专区] │ [袜子]  │
+│   3件竖放   │  折叠摆入  │ 卷放   │
+├─────────────────────────────────────┤
+│  [家居服]   │  [睡衣]    │ [配件]  │
+└─────────────────────────────────────┘
+
+厨房碗碟抽屉：
+┌──────────────────────────────────────────┐
+│ [大碗×4] │ [中碗×6] │ [小碗×8] │ [碟×8] │
+│   竖放   │   竖放   │   竖放   │  竖放  │
+├──────────────────────────────────────────┤
+│  [杯子/马克杯]  │    [筷子/勺子/刀叉]    │
+└──────────────────────────────────────────┘</pre></div></div><div id="sec-hanging" class="sec"><div class="shw"><div class="shi">👔</div><div><h2>挂衣系统</h2><p class="sdesc">挂衣组件全解，错误衣架=挂什么都是皱的</p></div></div><div class="card"><div class="ct"><span>🔩</span>挂衣杆选型</div><div class="tw"><table><thead><tr><th>类型</th><th>直径</th><th>适用</th><th>特点</th></tr></thead><tbody><tr><td>圆形木质挂衣杆</td><td>25-32mm</td><td>衣柜主挂衣区</td><td>承重好，质感好</td></tr><tr><td>圆形金属挂衣杆</td><td>25-30mm</td><td>衣柜/玄关</td><td>简洁现代</td></tr><tr><td>椭圆形挂衣杆</td><td>25×38mm</td><td>西服/衬衫区</td><td>衣架挂肩不变形</td></tr><tr><td>扁形挂衣杆</td><td>宽30mm×高10mm</td><td>窄柜/薄柜</td><td>最省深度</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>👗</span>衣架选型</div><div class="tw"><table><thead><tr><th>衣架类型</th><th>适用衣物</th><th>优点</th><th>缺点</th></tr></thead><tbody><tr><td>木质衣架（肩宽42-45cm）</td><td>西装/外套/衬衫</td><td>承重好，肩膀不变形</td><td>占空间较重</td></tr><tr><td>铝合金防滑衣架</td><td>所有衣物</td><td>轻便，防滑涂层</td><td>肩膀尖锐</td></tr><tr><td>植绒衣架（细肩）</td><td>轻薄衣物/T恤/裙子</td><td>防滑，不占空间</td><td>承重有限</td></tr><tr><td>植绒衣架（宽肩）</td><td>毛衣/厚衬衫</td><td>肩膀不变形，防滑</td><td>较宽</td></tr><tr><td>魔术衣架（节省空间）</td><td>T恤/衬衫</td><td>一挂3-5件</td><td>外套禁止叠挂</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>📐</span>挂衣高度公式</div><pre class="ec">挂衣杆高度（杆底） = 身高 + 20cm
+
+短衣区挂杆底部离地高度：
+  女性（160cm）：180cm
+  男性（175cm）：195cm
+
+挂杆与搁板间距：≥5cm（必须）/ 建议8-10cm（挂厚外套有余量）</pre></div></div><div id="sec-doors" class="sec"><div class="shw"><div class="shi">🚪</div><div><h2>门板内侧 · 隐藏收纳</h2><p class="sdesc">每扇门都是一块垂直收纳墙</p></div></div><div class="tip warn"><span class="ti">⚠️</span><span>注意：开门角度需≥110°；重物不超过2kg；不装在铰链侧</span></div><div class="card"><div class="ct"><span>🔩</span>门板挂件类型</div><div class="tw"><table><thead><tr><th>类型</th><th>承重</th><th>适用</th><th>注意</th></tr></thead><tbody><tr><td>3M背胶挂钩</td><td>1-3kg</td><td>钥匙/帽子/围巾</td><td>需72小时完全固化</td></tr><tr><td>打孔式挂钩</td><td>5-10kg</td><td>包袋/雨伞/外套</td><td>打孔避开铰链</td></tr><tr><td>无纺布挂袋（4-6层）</td><td>1-2kg/格</td><td>内衣/袜子（衣柜门内侧）</td><td>不防水</td></tr><tr><td>PVC透明挂袋</td><td>1-2kg/格</td><td>浴室柜门（护肤品）</td><td>防水，质感一般</td></tr><tr><td>全身折叠镜</td><td>2-3kg</td><td>衣柜门内侧</td><td>镜后可做薄收纳层</td></tr><tr><td>洞洞板</td><td>5-8kg</td><td>书房/厨房柜门</td><td>灵活组合</td></tr></tbody></table></div></div></div><div id="sec-wall" class="sec"><div class="shw"><div class="shi">🔩</div><div><h2>墙面挂件系统</h2><p class="sdesc">柜旁的垂直延伸</p></div></div><div class="card"><div class="ct"><span>🔧</span>厨房墙面挂件</div><div class="tw"><table><thead><tr><th>挂件</th><th>位置</th><th>承重</th><th>说明</th></tr></thead><tbody><tr><td>挂杆+S钩系统</td><td>灶台旁/油烟机下</td><td>10kg(≤60cm)</td><td>挂锅铲/汤勺/剪刀，离台面35-45cm</td></tr><tr><td>磁吸刀架</td><td>灶台旁墙面</td><td>3-8kg/把</td><td>钕铁硼磁铁，通风干燥卫生安全</td></tr><tr><td>金属洞洞板</td><td>水槽旁/灶台旁</td><td>灵活</td><td>配件：挂钩/搁板/磁吸盒/纸巾架</td></tr><tr><td>单层搁物架</td><td>油烟机侧</td><td>5-10kg</td><td>深15-20cm，调味瓶/绿植</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>🚿</span>浴室墙面挂件</div><div class="tw"><table><thead><tr><th>挂件</th><th>尺寸</th><th>说明</th></tr></thead><tbody><tr><td>单杆毛巾架</td><td>60-80cm</td><td>1-2人，打孔安装，离地120-150cm</td></tr><tr><td>双杆毛巾架</td><td>60-80cm×2</td><td>3-4人家庭必备</td></tr><tr><td>电热毛巾架</td><td>带加热</td><td>潮湿地区，防潮快干</td></tr><tr><td>壁龛（嵌入式）</td><td>宽30-40cm×深15-20cm</td><td>利用墙体厚度，底部2°斜坡</td></tr></tbody></table></div></div></div><div id="sec-boxes" class="sec"><div class="shw"><div class="shi">📦</div><div><h2>收纳盒/篮系统</h2><p class="sdesc">什么场景用什么盒</p></div></div><div class="card"><div class="ct"><span>🗂️</span>选型速查</div><div class="tw"><table><thead><tr><th>场景</th><th>推荐类型</th><th>原因</th></tr></thead><tbody><tr><td>衣柜（叠放衣物）</td><td>布艺抽屉盒</td><td>柔软不变形，透气</td></tr><tr><td>书柜（书籍/文件）</td><td>牛皮纸盒</td><td>环保、轻、便宜</td></tr><tr><td>厨房（干货/调料）</td><td>塑料密封盒</td><td>防潮、密封、可叠放</td></tr><tr><td>玄关（杂物/快递）</td><td>藤编篮</td><td>美观、自然、有质感</td></tr><tr><td>浴室（洗护用品）</td><td>塑料盒（带孔）</td><td>防水、快干</td></tr><tr><td>阳台（工具/清洁剂）</td><td>金属筐/塑料筐</td><td>承重强、耐用</td></tr><tr><td>抽屉（内衣/袜子）</td><td>亚克力分隔盒</td><td>可视、分类明确</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>📏</span>尺寸配合公式</div><div class="tip info"><span class="ti">💡</span><span><b>宽度：</b>(柜内宽 - 2cm) ÷ 每排放盒数<br><b>深度：</b>柜体深度 - 3cm（前方操作余量）</span></div><div class="tw"><table><thead><tr><th>物品</th><th>推荐盒型</th></tr></thead><tbody><tr><td>大米/杂粮</td><td>5-10L 大盒</td></tr><tr><td>调味品（盐/糖）</td><td>0.5-1L 小盒</td></tr><tr><td>干货（香菇/木耳）</td><td>1-2L 中盒</td></tr><tr><td>零食（坚果/饼干）</td><td>1-3L 中盒</td></tr><tr><td>茶叶</td><td>0.3-0.5L 小茶罐</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>🏷️</span>品牌推荐</div><div class="tw"><table><thead><tr><th>品牌</th><th>适用</th></tr></thead><tbody><tr><td>ASVEL（日式）</td><td>厨房干货/调料，密封性好，透明可视</td></tr><tr><td>乐扣乐扣（LOCK&LOCK）</td><td>厨房/冰箱，性价比高，耐高温</td></tr><tr><td>韩国 Hakbot</td><td>衣柜抽屉分隔系统，可调节</td></tr><tr><td>太力</td><td>换季衣物被褥真空压缩袋</td></tr></tbody></table></div></div></div><div id="sec-hardware" class="sec"><div class="shw"><div class="shi">⚙️</div><div><h2>五金与照明</h2><p class="sdesc">看不见的品质</p></div></div><div class="card"><div class="ct"><span>🔩</span>铰链选型</div><div class="tw"><table><thead><tr><th>类型</th><th>开合角度</th><th>特点</th><th>适用</th></tr></thead><tbody><tr><td>普通铰链</td><td>90-110°</td><td>成本低</td><td>内侧门/低频</td></tr><tr><td>缓冲铰链（推荐）</td><td>110-165°</td><td>轻柔关闭，无噪音</td><td>所有柜门</td></tr><tr><td>165°大角度铰链</td><td>165°</td><td>完全展开</td><td>转角柜/高柜</td></tr><tr><td>天地铰链（隐藏）</td><td>110°</td><td>隐藏在门缝，美观</td><td>极简风格</td></tr><tr><td>翻门铰链</td><td>任意角度悬停</td><td>打开可停任意位置</td><td>翻板台面/折叠门</td></tr></tbody></table></div><div class="tip info"><span class="ti">💡</span><span>品牌推荐：百隆（Blum）、海蒂诗（Hettich）、DTC东泰（国产性价比）、悍高（HIGOLD）</span></div></div><div class="card"><div class="ct"><span>💡</span>照明系统</div><div class="tw"><table><thead><tr><th>类型</th><th>色温</th><th>适用</th></tr></thead><tbody><tr><td>LED灯带（粘贴式）</td><td>3000K暖光/4000K中性</td><td>搁板底部/抽屉内部</td></tr><tr><td>T5/T8灯管</td><td>4000K中性</td><td>衣柜内部</td></tr><tr><td>人体感应灯</td><td>3000K</td><td>玄关/衣柜（人来灯亮）</td></tr><tr><td>手扫感应灯</td><td>4000K</td><td>厨房吊柜底（手滑过触发）</td></tr></tbody></table></div><div class="tip warn"><span class="ti">⚡</span><span>柜内照明=收纳效率提升50%（找不到=没收纳）。安装位置：挂衣杆正下方/每60cm一道/吊柜底板内侧下照45°</span></div></div><div class="card"><div class="ct"><span>🔧</span>升降系统</div><div class="tw"><table><thead><tr><th>产品</th><th>承重</th><th>价格</th></tr></thead><tbody><tr><td>手动下翻挂衣杆</td><td>15kg</td><td>¥200-500</td></tr><tr><td>气压升降挂衣杆</td><td>10kg</td><td>¥400-800</td></tr><tr><td>电动升降挂衣杆</td><td>15kg</td><td>¥800-3000</td></tr><tr><td>电动升降台面</td><td>30kg</td><td>¥2000-5000</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>🛡️</span>防潮防虫</div><div class="tw"><table><thead><tr><th>位置</th><th>措施</th></tr></thead><tbody><tr><td>厨房地柜底部</td><td>铝合金踢脚板，防水防潮</td></tr><tr><td>浴室柜底部</td><td>防水铝箔+离地5cm悬空</td></tr><tr><td>衣柜底部</td><td>防潮樟木块/活性炭包</td></tr><tr><td>厨房干货柜</td><td>干燥剂+密封盒</td></tr><tr><td>全屋柜体</td><td>防虫樟脑丸（放角落）+定期通风</td></tr></tbody></table></div></div></div><div id="sec-labels" class="sec"><div class="shw"><div class="shi">🏷️</div><div><h2>标签系统</h2><p class="sdesc">全家人的收纳导航</p></div></div><div class="tip pri"><span class="ti">💡</span><span><b>没有标签的收纳盒</b>=只有我知道；<b>有标签的收纳盒</b>=全家人30秒内找到</span></div><div class="card"><div class="ct"><span>🏷️</span>标签类型对比</div><div class="tw"><table><thead><tr><th>类型</th><th>优点</th><th>缺点</th><th>适用</th></tr></thead><tbody><tr><td>手写纸质标签</td><td>随意个性</td><td>不防水易脱落</td><td>干区临时</td></tr><tr><td>透明防水标签贴</td><td>防水整齐</td><td>需打印机</td><td>厨房/浴室</td></tr><tr><td>布艺标签</td><td>美观柔软</td><td>需缝/绑</td><td>衣柜布艺盒</td></tr><tr><td>磁吸标签牌</td><td>随时更换</td><td>需磁吸底座</td><td>冰箱/金属柜</td></tr><tr><td>电子标签（智能）</td><td>可改写精致</td><td>¥50-200/个</td><td>高端定制</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>📋</span>标签内容公式</div><pre class="ec">柜体标签（柜门外侧）：
+【柜体名称】+【子分类（如有）】
+示例：主卧衣柜 / 主卧衣柜-上层（被褥）/ 厨房地柜-左侧（碗碟）
+
+抽屉/收纳盒标签（内部）：
+主分类 + 细分类（可选）
+示例：内衣-文胸 / 内衣-内裤 / 袜子-棉袜
+
+进阶：标签+图标（emoji）→ 适合儿童/长辈，不认字也能找</pre><div class="tw"><table><thead><tr><th>品牌</th><th>特点</th><th>价格</th></tr></thead><tbody><tr><td>兄弟（Brother）P-touch</td><td>专业，防水标签</td><td>¥200-500</td></tr><tr><td>德力士（Dymo）LabelManager</td><td>进口品质</td><td>¥200-400</td></tr><tr><td>井井标记（国产）</td><td>高性价比</td><td>¥100-200</td></tr><tr><td>得力（DELI）</td><td>便宜实用</td><td>¥50-100</td></tr></tbody></table></div></div></div><div id="sec-dimensions" class="sec"><div class="shw"><div class="shi">📏</div><div><h2>全屋尺寸速查表</h2><p class="sdesc">所有空间所有关键参数一览</p></div></div><div class="tw"><table><thead><tr><th>空间</th><th>参数</th><th>数值</th><th>备注</th></tr></thead><tbody><tr><td>🚪 玄关</td><td>柜深</td><td>35-40cm</td><td>窄35/标准40</td></tr><tr><td></td><td>底部悬空</td><td>15-20cm</td><td>扫地机≥17cm</td></tr><tr><td></td><td>中部开放高度</td><td>35-40cm</td><td>离地90-130cm区间</td></tr><tr><td></td><td>挂衣杆高</td><td>身高+20cm</td><td>约160-170cm</td></tr><tr><td></td><td>换鞋凳高</td><td>40-45cm</td><td>翻板式最省</td></tr><tr><td></td><td>鞋层高</td><td>15/20/25/40cm</td><td>平底/运动/高跟/长靴</td></tr><tr><td>🛋️ 客厅</td><td>柜深</td><td>30-35cm</td><td>过道需≥80cm</td></tr><tr><td></td><td>电视中心离地</td><td>1.1-1.2m</td><td>坐姿视线平行</td></tr><tr><td></td><td>层板高度</td><td>30-35cm</td><td>书籍+收纳盒</td></tr><tr><td></td><td>抽屉高</td><td>15-25cm</td><td>遥控器/零食</td></tr><tr><td></td><td>底部悬空</td><td>20-30cm</td><td>扫地机+氛围灯</td></tr><tr><td>🛏️ 衣柜</td><td>柜深</td><td>55-60cm</td><td>衣服肩宽52cm</td></tr><tr><td></td><td>短衣区高</td><td>100-120cm</td><td>衬衫/T恤</td></tr><tr><td></td><td>长衣区高</td><td>140-160cm</td><td>长裙/风衣</td></tr><tr><td></td><td>抽屉深</td><td>40-45cm</td><td>内部净深</td></tr><tr><td></td><td>抽屉高</td><td>15/20/25cm</td><td>内衣/配件/折叠</td></tr><tr><td></td><td>挂衣占比</td><td>≥70%</td><td>挂衣>折叠</td></tr><tr><td>🍳 厨房</td><td>地柜深</td><td>55-60cm</td><td>标准</td></tr><tr><td></td><td>吊柜深</td><td>30-35cm</td><td>比地柜浅</td></tr><tr><td></td><td>台面高（水槽）</td><td>身高÷2+5cm</td><td>约85-92cm</td></tr><tr><td></td><td>灶台区高</td><td>台面高-8-10cm</td><td>炒菜不架肘</td></tr><tr><td></td><td>吊柜底离台面</td><td>55-60cm</td><td>不碰头</td></tr><tr><td></td><td>黄金三角</td><td>≤6m</td><td>冰箱→水槽→灶台</td></tr><tr><td>📚 书房</td><td>书架深</td><td>30-35cm</td><td>书深25cm</td></tr><tr><td></td><td>桌面宽</td><td>≥120cm</td><td>双屏</td></tr><tr><td></td><td>桌面高</td><td>72-75cm</td><td>标准办公</td></tr><tr><td>🌿 阳台</td><td>家政柜深</td><td>40-50cm</td><td>清洁工具</td></tr><tr><td></td><td>洗烘预留</td><td>60×60cm</td><td>标准洗烘机</td></tr><tr><td>🚿 浴室</td><td>镜柜深</td><td>15-20cm</td><td>护肤品+牙刷</td></tr><tr><td></td><td>壁龛深</td><td>15-20cm</td><td>墙体厚度</td></tr><tr><td></td><td>浴室柜深</td><td>40-50cm</td><td>标准</td></tr><tr><td></td><td>柜体离地</td><td>5cm</td><td>防潮底线</td></tr></tbody></table></div></div><div id="sec-ergonomics" class="sec"><div class="shw"><div class="shi">🧍</div><div><h2>人体工学速查</h2><p class="sdesc">设计依据，减少动作损耗</p></div></div><div class="card"><div class="ct"><span>📐</span>基础参数表</div><div class="tw"><table><thead><tr><th>人体参数</th><th>女性160cm</th><th>男性175cm</th><th>设计公式</th></tr></thead><tbody><tr><td>站立手够上限</td><td>190cm</td><td>210cm</td><td>身高×1.2</td></tr><tr><td>视线水平高度</td><td>150cm</td><td>163cm</td><td>身高×0.93</td></tr><tr><td>舒适挂衣杆高</td><td>180cm</td><td>195cm</td><td>身高+20cm</td></tr><tr><td>黄金取物区</td><td>60-190cm</td><td>65-210cm</td><td>身高×0.38~1.2</td></tr><tr><td>坐姿视线高度</td><td>110cm</td><td>120cm</td><td>身高×0.68</td></tr><tr><td>坐姿手伸高度</td><td>120cm</td><td>130cm</td><td>身高×0.75</td></tr><tr><td>弯腰取物下限</td><td>30cm</td><td>35cm</td><td>身高×0.2</td></tr><tr><td>厨房台面高度</td><td>85cm</td><td>92cm</td><td>身高÷2+5cm</td></tr><tr><td>灶台区高度</td><td>75cm</td><td>82cm</td><td>台面高-10cm</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>⚡</span>黄金区规则</div><div class="tip pri"><span class="ti">🌟</span><span><b>黄金区（60-190cm）：</b>视线平行，手臂自然下垂即可触及。高频物品100%放此区间。</span></div><div class="tip warn"><span class="ti">⬆️</span><span><b>高频区（190cm+）：</b>需踮脚/踩凳，或配电动升降。只放低频物品（换季/备用）。</span></div><div class="tip info"><span class="ti">⬇️</span><span><b>弯腰区（0-60cm）：</b>每次弯腰消耗能量。尽量只放不常用物品或用拉篮/抽屉解决。</span></div></div></div><div id="sec-trends" class="sec"><div class="shw"><div class="shi">📈</div><div><h2>2025-2026趋势洞察</h2><p class="sdesc">行业五大方向深度解析</p></div></div>
+<div class="g2">
+<div class="tcard"><div class="th"><span class="ti2">🤖</span><b>趋势一：智能高定崛起</b></div>
+<div class="tb2"><ul>
+<li>智能感应灯/电动升降成为高定标配</li>
+<li>预留智能家居接口（水电阶段预埋）</li>
+<li>AI算法辅助空间规划和物品清单生成</li>
+<li>部分品牌已实现"扫码归位"等物品追踪</li>
+<li>未来3-5年，从高端向改善型市场渗透</li>
+</ul></div></div>
+<div class="tcard"><div class="th"><span class="ti2">🔄</span><b>趋势二：空间弹性化</b></div>
+<div class="tb2"><ul>
+<li><b>LDK+X布局：</b>客餐厅厨房一体化+可变空间</li>
+<li><b>模块化可变结构：</b>活动层板/组合单元/自由拆装</li>
+<li><b>生命周期适配：</b>儿童成长可调/二胎可扩展</li>
+<li>从固定收纳到动态生长</li>
+</ul></div></div>
+<div class="tcard"><div class="th"><span class="ti2">🌿</span><b>趋势三：材料健康化升级</b></div>
+<div class="tb2"><ul>
+<li><b>ENF级板材：</b>甲醛≤0.025mg/m³，行业基础门槛</li>
+<li><b>水漆涂装：</b>替代传统油漆，零VOC排放</li>
+<li><b>天然材质：</b>实木/藤编/天然石材回归</li>
+<li><b>抗菌五金：</b>抑菌铰链/抗菌把手</li>
+</ul></div></div>
+<div class="tcard"><div class="th"><span class="ti2">🎨</span><b>趋势四：美学情绪化</b></div>
+<div class="tb2"><ul>
+<li><b>低饱和自然色系：</b>米灰/燕麦/奶咖/雾霾蓝</li>
+<li><b>圆弧角造型普及：</b>柔化空间线条</li>
+<li><b>小众风格崛起：</b>侘寂风/奶油风/盐系风</li>
+<li><b>材质混搭：</b>木纹+金属/玻璃+石材/哑光+亮面</li>
+</ul></div></div>
+<div class="tcard"><div class="th"><span class="ti2">🏠</span><b>趋势五：场景化与主题化</b></div>
+<div class="tb2"><ul>
+<li>🍷 酒柜收藏系统（恒温恒湿/智能调光）</li>
+<li>👗 衣帽间穿搭系统（穿衣镜/首饰抽屉/包包展示）</li>
+<li>🎬 家庭影音储物（设备柜/线材管理）</li>
+<li>🧒 儿童成长型空间（可调节/安全圆角/童趣配色）</li>
+<li>⛳ 高尔夫/运动装备专属区</li>
+</ul></div></div>
+</div></div><div id="sec-light" class="sec"><div class="shw"><div class="shi">🪶</div><div><h2>轻定制方案</h2><p class="sdesc">理性消费时代的精准焕新选择</p></div></div><div class="card"><div class="ct"><span>📖</span>什么是轻定制</div><div class="tip pri"><span class="ti">✨</span><span>不改变房屋结构，通过定制化收纳柜体实现空间效率提升和颜值升级。<b>工期7-15天，投入可控，风险低。</b></span></div></div><div class="card"><div class="ct"><span>💰</span>适合场景与预算</div><div class="tw"><table><thead><tr><th>场景</th><th>推荐方案</th><th>预算参考</th></tr></thead><tbody><tr><td>租房改造</td><td>免安装可移动收纳柜</td><td>¥2000-5000</td></tr><tr><td>精装房升级</td><td>全屋定制柜（不含拆改）</td><td>¥3-10万</td></tr><tr><td>单空间焕新</td><td>只做玄关/衣柜/阳台柜</td><td>¥5000-2万</td></tr><tr><td>局部改造</td><td>橱柜加装智能五金/层板</td><td>¥2000-8000</td></tr></tbody></table></div></div><div class="card"><div class="ct"><span>🏆</span>消费者决策关键指标（2025）</div><div class="tw"><table><thead><tr><th>排名</th><th>指标</th><th>权重</th></tr></thead><tbody><tr><td>1</td><td>环保标准（ENF认证）</td><td>30%</td></tr><tr><td>2</td><td>交付能力（自有工厂/交货周期）</td><td>25%</td></tr><tr><td>3</td><td>原创设计（差异化/辨识度）</td><td>25%</td></tr><tr><td>4</td><td>服务生态（测量/设计/安装/售后一体化）</td><td>20%</td></tr></tbody></table></div></div></div>
+</div>
+</div>
+<script>
+function go(id){
+  document.querySelectorAll('.sec').forEach(function(e){e.classList.remove('active')});
+  document.querySelectorAll('.ni').forEach(function(e){e.classList.remove('active')});
+  var s=document.getElementById('sec-'+id);if(s)s.classList.add('active');
+  document.querySelectorAll('.ni').forEach(function(n){
+    var oc=n.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")>=0)n.classList.add('active');
+  });
+  window.scrollTo(0,0);hideR();
+}
+function sTab(el){
+  var tb=el.closest('.tb');if(!tb)return;
+  var tabs=tb.querySelectorAll('.tab');
+  var idx=Array.from(tabs).indexOf(el);
+  tabs.forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  var tcs=[];var nx=tb.nextElementSibling;
+  while(nx&&nx.classList.contains('tc')){tcs.push(nx);nx=nx.nextElementSibling}
+  tcs.forEach(function(tc,i){tc.classList.toggle('active',i===idx)});
+}
+var SD=[{t:"底部悬空 15-20cm",c:"玄关·扫地机预留≥17cm净高+60cm前方通道",s:"entryway"},{t:"柜深 35-40cm（玄关）",c:"窄户型35cm，标准40cm，男鞋需≥38cm",s:"entryway"},{t:"换鞋凳 40-45cm高",c:"翻板式最省空间",s:"entryway"},{t:"鞋层高度 15/20/25/40cm",c:"平底鞋/运动鞋/高跟鞋/长靴对应层高",s:"entryway"},{t:"挂衣杆高=身高+20cm",c:"玄关/衣柜通用，女约180cm，男约195cm",s:"entryway"},{t:"藏八露二 80/20原则",c:"客厅电视柜·80%封闭+20%开放展示",s:"living"},{t:"柜深≤35cm（客厅）",c:"过道需≥80cm，超深柜产生空间压迫",s:"living"},{t:"电视中心离地 1.1-1.2m",c:"坐姿视线水平，不仰头不低头",s:"living"},{t:"底部悬空 20-30cm（客厅）",c:"扫地机停靠+氛围灯带",s:"living"},{t:"挂衣≥70%（衣柜）",c:"挂衣是最高效的衣物收纳方式",s:"bedroom"},{t:"衣柜深 55-60cm",c:"衣服肩宽52cm，挂衣不蹭墙",s:"bedroom"},{t:"短衣区高 100-120cm",c:"衬衫/T恤/短外套",s:"bedroom"},{t:"长衣区高 140-160cm",c:"长裙/风衣/连衣裙",s:"bedroom"},{t:"次净衣区",c:"卧室·隔夜衣物开放挂架+半透明帘物理隔离",s:"bedroom"},{t:"黄金三角≤6m",c:"厨房·冰箱→水槽→灶台三点连线总长限制",s:"kitchen"},{t:"台面高=身高÷2+5cm",c:"厨房水槽区高度公式，约85-92cm",s:"kitchen"},{t:"水槽区比灶台高8-10cm",c:"高差台面设计，炒菜不架肘",s:"kitchen"},{t:"吊柜深 30-35cm",c:"厨房·比地柜浅，离台面55-60cm不碰头",s:"kitchen"},{t:"转角拉篮 旋转/飞碟",c:"厨房·360°旋转或斜角拉出，利用率翻倍",s:"kitchen"},{t:"书桌高 72-75cm",c:"书房·标准办公桌高度",s:"study"},{t:"书架深 30-35cm",c:"书房·书深25cm+5cm余量",s:"study"},{t:"家政柜深 40-50cm",c:"阳台·清洁工具统一收纳",s:"balcony"},{t:"镜柜深 15-20cm",c:"浴室·护肤品+牙刷收纳双功能",s:"bathroom"},{t:"壁龛深 15-20cm",c:"浴室·利用墙体厚度，底部做2°斜坡",s:"bathroom"},{t:"搁板层高 各类物品",c:"袜子12-15/T恤18-22/书22-28/鞋盒18-22cm",s:"shelves"},{t:"排孔间距 3cm",c:"活动搁板系统，比固定层板灵活",s:"shelves"},{t:"抽屉深度 各场景",c:"餐具25-30/内衣30-35/衣物40-45/锅具45-55cm",s:"drawers"},{t:"骑马抽 50kg+",c:"厨房锅具抽屉推荐，承重最强",s:"drawers"},{t:"百隆Blum 海蒂诗Hettich",c:"五金品牌推荐·铰链/滑轨顶级品牌",s:"hardware"},{t:"缓冲铰链 110-165°",c:"所有柜门推荐，轻柔关闭无噪音",s:"hardware"},{t:"165°大角度铰链",c:"转角柜/高柜必备，完全展开",s:"hardware"},{t:"LED感应灯 3000K",c:"玄关底部/衣柜内部·柜内灯效率+50%",s:"hardware"},{t:"电动升降挂衣杆",c:"高位衣柜/玄关·¥800-3000，免踩凳",s:"hardware"},{t:"布艺抽屉盒",c:"衣柜·大40×30×25/中30×25×20/小20×15×15cm",s:"boxes"},{t:"塑料密封盒 ASVEL",c:"厨房干货/调料收纳·防潮密封可叠放",s:"boxes"},{t:"收纳盒尺寸公式",c:"盒宽=(柜内宽-2cm)÷放盒数; 盒深=柜深-3cm",s:"boxes"},{t:"标签机 兄弟Brother",c:"标签系统·防水塑料标签带推荐",s:"labels"},{t:"ENF级板材 甲醛≤0.025",c:"2025-2026行业基础门槛，环保健康",s:"trends"},{t:"低饱和色系 米灰/燕麦/雾霾蓝",c:"2026美学趋势·圆弧角造型普及",s:"trends"},{t:"黄金取物区 60-190cm",c:"人体工学·视线平行手臂自然下垂可触及",s:"ergonomics"},{t:"轻定制 精装房升级",c:"¥3-10万，全屋定制柜不含拆改",s:"light"},{t:"单空间焕新",c:"¥5000-2万，玄关/衣柜/阳台柜单空间",s:"light"},{t:"磁吸刀架 磁吸背板",c:"门板内侧/墙面挂件·厨房必备",s:"wall"},{t:"挂衣架选型",c:"西装木质宽肩，T恤植绒细肩，外套禁止叠挂",s:"hanging"},{t:"门板内侧收纳",c:"重物≤2kg，开门角度≥110°",s:"doors"}];var SN={"home": "首页", "theory": "理论", "steps": "流程", "entryway": "玄关", "living": "客厅", "bedroom": "卧室", "kitchen": "厨房", "study": "书房", "balcony": "阳台", "bathroom": "浴室", "shelves": "搁板", "drawers": "抽屉", "hanging": "挂衣", "doors": "门板", "wall": "墙面", "boxes": "收纳盒", "hardware": "五金", "labels": "标签", "dimensions": "尺寸", "ergonomics": "人体工学", "trends": "趋势", "light": "轻定制"};
+function doS(q){
+  if(!q||q.trim().length<1){hideR();return}
+  var k=q.trim().toLowerCase();
+  var res=SD.filter(function(r){return r.t.toLowerCase().indexOf(k)>=0||r.c.toLowerCase().indexOf(k)>=0}).slice(0,12);
+  var html='';
+  if(!res.length){html='<div class="sri"><div class="st">未找到相关结果</div><div class="sc">试试：鞋柜、衣柜、厨房、尺寸、五金…</div></div>';}
+  else{res.forEach(function(r){
+    var ht=r.t.replace(new RegExp('('+q.trim()+')','gi'),'<span class="sh">$1</span>');
+    html+='<div class="sri" onclick="go(\''+r.s+'\')"><span class="sk">'+(SN[r.s]||r.s)+'</span><span class="st">'+ht+'</span><div class="sc">'+r.c+'</div></div>';
+  });}
+  document.getElementById('sr').innerHTML=html;
+  document.getElementById('sr').classList.add('show');
+}
+function hideR(){document.getElementById('sr').classList.remove('show')}
+document.addEventListener('click',function(e){if(!e.target.closest('#sw2'))hideR()});
+</script>
+</body>
+</html>
